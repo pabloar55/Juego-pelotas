@@ -24,7 +24,7 @@ import javax.swing.border.Border;
  */
 public class PelotaRebota extends Thread {
 
-    private JLabel etiqueta;
+    public JLabel etiqueta;
     private int x, y;
     private int dx, dy;
     private final int DIAMETRO = 30;

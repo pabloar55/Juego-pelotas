@@ -20,9 +20,13 @@ public class GestionFrame extends JFrame{
      public ArrayList<PelotaRebota> pelotas;
     public GestionFrame(PelotasFrame frame){
         pelotas = new ArrayList<>();
-        PelotaRebota p1 = new PelotaRebota(frame);
-        p1.start();
-        pelotas.add(p1);
+        for (int i = 0 ; i<10; i++){
+            PelotaRebota pAux = new PelotaRebota(frame);
+            pAux.start();
+            pelotas.add(pAux);
+        }
+        PelotaPrincipal p = new PelotaPrincipal(frame, this);
+        p.start();
         JButton btnWait = new JButton("Parar");
         JButton btnReanudar = new JButton("Reanudar");
         JButton btnFin = new JButton("Finalizar");
@@ -57,7 +61,10 @@ public class GestionFrame extends JFrame{
         for (PelotaRebota aux : pelotas) {
             aux.terminar = true;
         }
-    }
+        }
+        public void terminarPelota(PelotaRebota p) {
+            p.terminar = true;    
+        }
     public void pararPelotas() {
         for (PelotaRebota aux : pelotas) {
             aux.parar = true;
