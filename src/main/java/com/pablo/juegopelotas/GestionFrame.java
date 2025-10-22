@@ -27,22 +27,36 @@ public class GestionFrame extends JFrame{
         }
         PelotaPrincipal p = new PelotaPrincipal(frame, this);
         p.start();
+                PelotaPrincipal2 p2 = new PelotaPrincipal2(frame, this);
+        p2.start();
         JButton btnWait = new JButton("Parar");
         JButton btnReanudar = new JButton("Reanudar");
         JButton btnFin = new JButton("Finalizar");
+        JButton aniadirPelota = new JButton("Añadir pelota");
         add(btnWait, BorderLayout.WEST);
         add(btnReanudar, BorderLayout.CENTER);
         add(btnFin, BorderLayout.EAST);
+        add(aniadirPelota, BorderLayout.SOUTH);
         setTitle("Gestor Pelotas");
         setSize(300, 100);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setResizable(false);
+        setFocusableWindowState(false);
         setVisible(true);
         btnFin.addActionListener(new ActionListener(){
             @Override
             public void actionPerformed(ActionEvent e) {
                 terminarPelotas();
             }
+        });
+                aniadirPelota.addActionListener(new ActionListener(){
+            @Override
+            public void actionPerformed(ActionEvent e) {
+            PelotaRebota pAux = new PelotaRebota(frame);
+            pAux.start();
+            pelotas.add(pAux);
+        }
+     
         });
                 btnReanudar.addActionListener(new ActionListener(){
             @Override

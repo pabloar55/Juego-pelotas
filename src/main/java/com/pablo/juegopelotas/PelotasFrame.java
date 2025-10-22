@@ -15,19 +15,11 @@ public class PelotasFrame extends JFrame {
     public PelotasFrame() {
         
         setTitle("Pelotas Rebotando");
-        setSize(600, 600);
+        setSize(1600, 1200);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLayout(null);
         setResizable(false);
         setLocationRelativeTo(null);
         setVisible(true);
-        new GestionFrame(this);
     }
-
-    public static void main(String[] args) {
-        //Arranca el JFrame
-        SwingUtilities.invokeLater(PelotasFrame::new);
-        
-    }
-
 }

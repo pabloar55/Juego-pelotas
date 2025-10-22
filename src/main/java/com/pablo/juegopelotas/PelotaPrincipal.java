@@ -108,19 +108,19 @@ public class PelotaPrincipal extends Thread{
             }
            
             if (pulsaW){
-                y= y-2;
+                y= y-3;
                 SwingUtilities.invokeLater(() -> etiqueta.setLocation(x, y));
             }
             if (pulsaS){
-                y= y+2;
+                y= y+3;
                 SwingUtilities.invokeLater(() -> etiqueta.setLocation(x, y));
             }
             if (pulsaA){
-                x=x-2;
+                x=x-3;
                 SwingUtilities.invokeLater(() -> etiqueta.setLocation(x, y));
             }
             if (pulsaD){
-                x=x+2;
+                x=x+3;
                 SwingUtilities.invokeLater(() -> etiqueta.setLocation(x, y));
             }
 
